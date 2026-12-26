@@ -1,0 +1,20 @@
+services:
+  frontend:
+    image: ghcr.io/dyadbench/inspection-frontend:${DYADBENCH_VERSION}
+    ports:
+      - "${FRONTEND_PORT}:3000"
+    env_file:
+      - .env
+    restart: on-failure
+
+  backend:
+    image: ghcr.io/dyadbench/inspection-backend:${DYADBENCH_VERSION}
+    ports:
+      - "${BACKEND_PORT}:8000"
+    environment:
+      BACKEND_MODE: inspection
+    env_file:
+      - .env
+    volumes:
+      - ${OUTPUT_DIR}:/output
+    restart: on-failure
